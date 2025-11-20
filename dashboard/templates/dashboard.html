@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSentinel Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .nav {
+            background: white;
+            padding: 0 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+        .nav li {
+            margin-right: 2rem;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 1rem 0;
+            display: block;
+            border-bottom: 3px solid transparent;
+            transition: border-color 0.3s;
+        }
+        .nav a:hover {
+            border-bottom-color: #667eea;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+        .card-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #eee;
+            font-weight: bold;
+            color: #333;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background: #5a67d8;
+        }
+        .btn-success {
+            background: #48bb78;
+        }
+        .btn-success:hover {
+            background: #38a169;
+        }
+        .change-item {
+            border-left: 4px solid #667eea;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #f8f9ff;
+            border-radius: 0 4px 4px 0;
+        }
+        .change-new {
+            border-left-color: #48bb78;
+            background: #f0fff4;
+        }
+        .change-removed {
+            border-left-color: #f56565;
+            background: #fff5f5;
+        }
+        .change-price {
+            border-left-color: #ed8936;
+            background: #fffaf0;
+        }
+        .change-type {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .type-new {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+        .type-removed {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+        .type-price {
+            background: #feebc8;
+            color: #7b341e;
+        }
+        .empty-state {
+            text-align: center;
+            color: #666;
+            padding: 2rem;
+        }
+        .flash-messages {
+            margin: 1rem 0;
+        }
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #feb2b2;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+            .nav ul {
+                flex-direction: column;
+            }
+            .nav li {
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔍 WebSentinel Dashboard</h1>
+        <p>Automated Web Scraping & Change Detection</p>
+    </div>
+    
+    <nav class="nav">
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/targets">Targets</a></li>
+            <li><a href="/logs">Logs</a></li>
+            <li><a href="/test">Test Config</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.get('total_items_tracked', 0) }}</div>
+                <div class="stat-label">Items Tracked</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.get('recent_changes_24h', 0) }}</div>
+                <div class="stat-label">Changes (24h)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.get('active_urls', 0) }}</div>
+                <div class="stat-label">Active URLs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ targets|length }}</div>
+                <div class="stat-label">Configured Targets</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <span>Recent Changes (Last 24 Hours)</span>
+                <button class="btn btn-success" onclick="runScrape()">Run Scrape Now</button>
+            </div>
+            <div class="card-body">
+                {% if recent_changes %}
+                    {% for change in recent_changes[:10] %}
+                    <div class="change-item change-{{ change.change_type.replace('_', '-') }}">
+                        <span class="change-type type-{{ change.change_type.replace('_', '-') }}">
+                            {{ change.change_type.replace('_', ' ').title() }}
+                        </span>
+                        <div>
+                            <strong>Item:</strong> {{ change.item_id }}
+                        </div>
+                        <div>
+                            <strong>URL:</strong> <a href="{{ change.url }}" target="_blank">{{ change.url }}</a>
+                        </div>
+                        <div>
+                            <strong>Time:</strong> {{ change.detected_at }}
+                        </div>
+                        {% if change.changed_fields %}
+                        <div>
+                            <strong>Changed Fields:</strong> {{ ', '.join(change.changed_fields) }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <p>No changes detected in the last 24 hours</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Configured Targets</div>
+            <div class="card-body">
+                {% if targets %}
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid #eee;">
+                                    <th style="text-align: left; padding: 0.5rem;">Name</th>
+                                    <th style="text-align: left; padding: 0.5rem;">URL</th>
+                                    <th style="text-align: center; padding: 0.5rem;">Status</th>
+                                    <th style="text-align: center; padding: 0.5rem;">Selenium</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for target in targets %}
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 0.5rem;">{{ target.name }}</td>
+                                    <td style="padding: 0.5rem;">
+                                        <a href="{{ target.url }}" target="_blank">{{ target.url[:50] }}{% if target.url|length > 50 %}...{% endif %}</a>
+                                    </td>
+                                    <td style="padding: 0.5rem; text-align: center;">
+                                        {% if target.get('enabled', True) %}
+                                            <span style="color: #48bb78;">✓ Enabled</span>
+                                        {% else %}
+                                            <span style="color: #f56565;">✗ Disabled</span>
+                                        {% endif %}
+                                    </td>
+                                    <td style="padding: 0.5rem; text-align: center;">
+                                        {% if target.get('use_selenium', False) %}
+                                            <span style="color: #667eea;">Yes</span>
+                                        {% else %}
+                                            <span style="color: #999;">No</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <p>No targets configured</p>
+                        <a href="/targets/add" class="btn">Add Target</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endblock %}
+    </div>
+
+    <script>
+        async function runScrape() {
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Running...';
+            button.disabled = true;
+            
+            try {
+                const response = await fetch('/api/run-scrape', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.error) {
+                    alert('Error: ' + result.error);
+                } else {
+                    alert(`Scraping completed!\nTargets: ${result.targets_processed}\nItems: ${result.total_items_found}\nChanges: ${result.total_changes_detected}`);
+                    location.reload(); // Refresh to show new data
+                }
+            } catch (error) {
+                alert('Error running scrape: ' + error.message);
+            } finally {
+                button.textContent = originalText;
+                button.disabled = false;
+            }
+        }
+
+        // Auto-refresh every 5 minutes
+        setInterval(() => {
+            location.reload();
+        }, 300000);
+    </script>
+</body>
+</html>

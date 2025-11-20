@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Example E-commerce Product Tracker",
+    "url": "https://example-shop.com/products",
+    "enabled": true,
+    "use_selenium": false,
+    "max_pages": 3,
+    "item_id_field": "title",
+    "extraction_rules": {
+      "container": ".product-item",
+      "fields": {
+        "title": {
+          "selector": ".product-title",
+          "attribute": "text",
+          "transform": "strip"
+        },
+        "price": {
+          "selector": ".price",
+          "attribute": "text",
+          "transform": "price"
+        },
+        "link": {
+          "selector": ".product-title a",
+          "attribute": "href",
+          "transform": "strip"
+        },
+        "image": {
+          "selector": ".product-image img",
+          "attribute": "src",
+          "transform": "strip"
+        },
+        "availability": {
+          "selector": ".stock-status",
+          "attribute": "text",
+          "transform": "strip"
+        }
+      }
+    },
+    "notification_settings": {
+      "notify_on_new": true,
+      "notify_on_removed": true,
+      "notify_on_price_change": true,
+      "notify_on_modified": false,
+      "price_change_threshold": 5.0
+    }
+  },
+  {
+    "name": "Job Listings Monitor",
+    "url": "https://example-jobs.com/search",
+    "enabled": true,
+    "use_selenium": true,
+    "max_pages": 5,
+    "item_id_field": "title",
+    "extraction_rules": {
+      "container": ".job-listing",
+      "fields": {
+        "title": {
+          "selector": ".job-title",
+          "attribute": "text",
+          "transform": "strip"
+        },
+        "company": {
+          "selector": ".company-name",
+          "attribute": "text",
+          "transform": "strip"
+        },
+        "location": {
+          "selector": ".job-location",
+          "attribute": "text",
+          "transform": "strip"
+        },
+        "salary": {
+          "selector": ".salary-range",
+          "attribute": "text",
+          "transform": "strip"
+        },
+        "link": {
+          "selector": ".job-title a",
+          "attribute": "href",
+          "transform": "strip"
+        },
+        "posted_date": {
+          "selector": ".posted-date",
+          "attribute": "text",
+          "transform": "strip"
+        }
+      }
+    },
+    "notification_settings": {
+      "notify_on_new": true,
+      "notify_on_removed": false,
+      "notify_on_price_change": false,
+      "notify_on_modified": false
+    }
+  },
+  {
+    "name": "Real Estate Listings",
+    "url": "https://example-realestate.com/listings",
+    "enabled": false,
+    "use_selenium": false,
+    "max_pages": 2,
+    "item_id_field": "address",
+    "extraction_rules": {
+      "container": ".property-card",
+      "fields": {
+        "address": {
+          "selector": ".property-address",
+          "attribute": "text",
+          "transform": "strip"
+        },
+        "price": {
+          "selector": ".property-price",
+          "attribute": "text",
+          "transform": "price"
+        },
+        "bedrooms": {
+          "selector": ".bedrooms",
+          "attribute": "text",
+          "transform": "strip"
+        },
+        "bathrooms": {
+          "selector": ".bathrooms",
+          "attribute": "text",
+          "transform": "strip"
+        },
+        "sqft": {
+          "selector": ".square-feet",
+          "attribute": "text",
+          "transform": "strip"
+        },
+        "link": {
+          "selector": ".property-link",
+          "attribute": "href",
+          "transform": "strip"
+        }
+      }
+    },
+    "notification_settings": {
+      "notify_on_new": true,
+      "notify_on_removed": true,
+      "notify_on_price_change": true,
+      "notify_on_modified": false,
+      "price_change_threshold": 10000.0
+    }
+  }
+]

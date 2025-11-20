@@ -1,0 +1,68 @@
+{
+  "scraping": {
+    "request_timeout": 10,
+    "max_retries": 3,
+    "delay_between_requests": 1,
+    "max_concurrent_scrapes": 5,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+  },
+  "scheduling": {
+    "scrape_interval_minutes": 60,
+    "max_scraping_duration_minutes": 30,
+    "enable_scheduler": true,
+    "scheduler_start_time": "08:00",
+    "scheduler_end_time": "22:00"
+  },
+  "database": {
+    "path": "data/websentinel.db",
+    "backup_enabled": true,
+    "backup_interval_hours": 24,
+    "cleanup_old_data_days": 90
+  },
+  "notifications": {
+    "slack": {
+      "enabled": true,
+      "channel": "#general",
+      "bot_token_env": "SLACK_BOT_TOKEN",
+      "mention_users": [],
+      "max_items_per_notification": 10
+    },
+    "email": {
+      "enabled": false,
+      "smtp_host_env": "EMAIL_HOST",
+      "smtp_port_env": "EMAIL_PORT",
+      "username_env": "EMAIL_USERNAME",
+      "password_env": "EMAIL_PASSWORD",
+      "to_email_env": "EMAIL_TO",
+      "max_items_per_notification": 20
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file_path": "logs/websentinel.log",
+    "max_file_size_mb": 10,
+    "backup_count": 5,
+    "retention_days": 30
+  },
+  "selenium": {
+    "headless": true,
+    "window_size": [1920, 1080],
+    "page_load_timeout": 30,
+    "implicit_wait": 10,
+    "driver_path": null
+  },
+  "security": {
+    "allowed_domains": [],
+    "blocked_domains": [],
+    "use_proxy": false,
+    "proxy_url": null,
+    "rotate_user_agents": false
+  },
+  "performance": {
+    "cache_enabled": true,
+    "cache_ttl_seconds": 3600,
+    "max_memory_usage_mb": 512,
+    "enable_compression": true
+  }
+}
